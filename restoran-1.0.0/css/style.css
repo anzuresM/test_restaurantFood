@@ -225,6 +225,166 @@
     color: var(--light) !important;
 }
 
+/*** Daily Specials Start ***/
+
+.daily-specials .special-day {
+    height: 100%;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 16px;
+}
+
+/* Días de la semana */
+
+.daily-specials .special-day-title {
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* Tarjetas de promociones */
+
+.daily-specials .special-card {
+    height: 100%;
+    padding: 12px 12px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    border-radius: 12px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .04);
+    transition: transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+}
+
+/* Imágenes de las promociones */
+
+.daily-specials .special-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    transform: scale(1.10);
+    transition: transform .35s ease;
+}
+
+/* Nombre del producto */
+
+.daily-specials .special-card h5 {
+    position: relative;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+/* Precios */
+
+.daily-specials .special-price {
+    position: relative;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    transition: transform .35s ease;
+}
+
+/* Línea decorativa de los días */
+
+.daily-specials .special-day-title::after {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px;
+    margin: 8px auto 0;
+    transition: width .35s ease;
+}
+
+/* Microanimaciones */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .daily-specials .special-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 12px 25px rgba(15, 23, 43, .10);
+    }
+
+    .daily-specials .special-card:hover img {
+        transform: translateY(-4px) scale(1.17);
+    }
+
+    .daily-specials .special-card:hover .special-price {
+        transform: scale(1.08);
+    }
+
+    .daily-specials .special-day:hover .special-day-title::after {
+        width: 65px;
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .daily-specials .special-day {
+        padding: 10px;
+    }
+
+    .daily-specials .special-day-title {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .daily-specials .special-card {
+        padding: 10px 8px;
+    }
+
+    .daily-specials .special-card img {
+        height: 130px;
+        margin-bottom: 15px;
+        transform: scale(1.05);
+    }
+
+    .daily-specials .special-card h5 {
+        font-size: 15px;
+    }
+
+    .daily-specials .special-price {
+        font-size: 18px;
+    }
+}
+
+/* Microanimaciones en pantallas pequeñas con cursor */
+
+@media (max-width: 576px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .daily-specials .special-card:hover img {
+        transform: translateY(-3px) scale(1.12);
+    }
+}
+
+/* Accesibilidad de animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .daily-specials .special-card,
+    .daily-specials .special-card img,
+    .daily-specials .special-price,
+    .daily-specials .special-day-title::after {
+        transition: none;
+    }
+}
+
+/*** Daily Specials End ***/
+
 
 /*** Food Menu ***/
 .nav-pills .nav-item .active {
