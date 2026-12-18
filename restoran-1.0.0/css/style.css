@@ -149,8 +149,8 @@
     }
 }
 
-
 /*** Hero Header ***/
+
 .hero-header {
     background: linear-gradient(rgba(15, 23, 43, .9), rgba(15, 23, 43, .9)), url(../img/bg-hero.jpg);
     background-position: center center;
@@ -158,13 +158,36 @@
     background-size: cover;
 }
 
-.hero-header img {
-    animation: imgRotate 50s linear infinite;
+/* Animación orbital del molcajete */
+
+.hero-header .hero-food {
+    animation: heroOrbit 7s ease-in-out infinite;
+    will-change: transform;
 }
 
-@keyframes imgRotate {
-    100% {
-        transform: rotate(360deg);
+@keyframes heroOrbit {
+    0%, 100% {
+        transform: translate(0, -8px);
+    }
+
+    25% {
+        transform: translate(12px, 0);
+    }
+
+    50% {
+        transform: translate(0, 8px);
+    }
+
+    75% {
+        transform: translate(-12px, 0);
+    }
+}
+
+/* Accesibilidad de animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-header .hero-food {
+        animation: none;
     }
 }
 
@@ -172,6 +195,613 @@
     color: rgba(255, 255, 255, .5);
 }
 
+/*** El Vado Home Premium Start ***/
+
+
+/* ==============================
+   NAVBAR
+================================= */
+
+.navbar-dark.elvado-navbar {
+    position: relative;
+    width: 100%;
+    padding: 18px 4%;
+    background: var(--dark) !important;
+    border-bottom: none;
+    z-index: 999;
+    transition: background-color .4s ease,
+                padding .3s ease,
+                box-shadow .4s ease;
+}
+
+
+/* Nombre del restaurante */
+
+.elvado-navbar .elvado-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    margin-right: 25px;
+}
+
+.elvado-navbar .brand-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+
+/* Enlaces del navbar */
+
+.elvado-navbar .navbar-nav {
+    gap: 24px;
+}
+
+.navbar-dark.elvado-navbar .navbar-nav .nav-link {
+    margin-left: 0;
+    padding: 12px 0;
+    font-size: 21px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .3s ease;
+}
+
+.navbar-dark.elvado-navbar .navbar-nav .nav-link:hover,
+.navbar-dark.elvado-navbar .navbar-nav .nav-link.active {
+    color: var(--primary) !important;
+}
+
+
+/* Botón Order */
+
+.elvado-navbar .elvado-order {
+    margin-left: 25px;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* Navbar transparente al inicio y fijo al desplazarse */
+
+@media (min-width: 992px) {
+
+    .navbar-dark.elvado-navbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: transparent !important;
+    }
+
+    .navbar-dark.elvado-navbar.sticky-top {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 1320px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        background: var(--dark) !important;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, .15);
+    }
+}
+
+
+/* ==============================
+   HERO PRINCIPAL
+================================= */
+
+.elvado-home .elvado-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 150px 0 75px;
+
+    background:
+        radial-gradient(
+            ellipse at 77% 52%,
+            rgba(174, 103, 48, .23),
+            transparent 47%
+        ),
+        linear-gradient(
+            120deg,
+            rgba(15, 23, 43, .98),
+            rgba(26, 35, 53, .94)
+        ),
+        url(../img/bg-hero.jpg);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* Información principal */
+
+.elvado-home .elvado-hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Texto superior */
+
+.elvado-home .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: #F4B66E;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.elvado-home .hero-kicker::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--primary);
+}
+
+
+/* Título principal */
+
+.elvado-home .hero-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(36px, 4.5vw, 68px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+}
+
+.elvado-home .hero-title span {
+    color: #FF3434;
+}
+
+
+/* Descripción */
+
+.elvado-home .hero-description {
+    max-width: 470px;
+    margin-bottom: 30px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #C6CBD5;
+}
+
+
+/* ==============================
+   BOTONES DE PORTADA
+================================= */
+
+.elvado-home .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.elvado-home .hero-btn-menu,
+.elvado-home .hero-btn-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 23px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform .3s ease,
+                background .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+}
+
+.elvado-home .hero-btn-menu {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #FFFFFF;
+}
+
+.elvado-home .hero-btn-order {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .45);
+    color: #FFFFFF;
+}
+
+.elvado-home .hero-btn-menu:hover {
+    background: #DC1010;
+    border-color: #DC1010;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(254, 22, 22, .25);
+}
+
+.elvado-home .hero-btn-order:hover {
+    background: rgba(255, 255, 255, .08);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+
+/* Información adicional */
+
+.elvado-home .hero-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 32px;
+    color: #AEB6C4;
+    font-size: 13px;
+}
+
+.elvado-home .hero-details i {
+    color: #F4B66E;
+    margin-right: 5px;
+}
+
+
+/* ==============================
+   MOLCAJETE Y DECORACIÓN
+================================= */
+
+.elvado-home .hero-food-stage {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 560px;
+    min-height: 440px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+
+/* Círculos decorativos */
+
+.elvado-home .hero-rings {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(227, 169, 107, .19);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 24px rgba(255, 255, 255, .025),
+        0 0 0 48px rgba(255, 255, 255, .015);
+    pointer-events: none;
+}
+
+
+/* Fotografía principal */
+
+.elvado-home .hero-food {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    filter: drop-shadow(0 22px 18px rgba(0, 0, 0, .30));
+    animation: elvadoOrbit 8s ease-in-out infinite;
+}
+
+
+/* Movimiento orbital suave */
+
+@keyframes elvadoOrbit {
+
+    0%, 100% {
+        transform: translate(0, -6px);
+    }
+
+    25% {
+        transform: translate(9px, 0);
+    }
+
+    50% {
+        transform: translate(0, 6px);
+    }
+
+    75% {
+        transform: translate(-9px, 0);
+    }
+}
+
+
+/* Distintivo de trayectoria */
+
+.elvado-home .hero-tradition {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 12px;
+    padding: 15px 20px;
+    background: rgba(15, 23, 43, .94);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .20);
+}
+
+.elvado-home .hero-tradition strong {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #F4B66E;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.elvado-home .hero-tradition span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+
+
+/* ==============================
+   RESPONSIVE - COMPUTADORAS
+================================= */
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+
+    .navbar-dark.elvado-navbar {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .elvado-navbar .brand-name {
+        font-size: 34px;
+    }
+
+    .elvado-navbar .navbar-nav {
+        gap: 18px;
+    }
+
+    .navbar-dark.elvado-navbar .navbar-nav .nav-link {
+        font-size: 19px;
+    }
+
+    .elvado-navbar .elvado-order {
+        margin-left: 20px;
+        padding: 12px 22px;
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE - LAPTOP
+================================= */
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+
+    .navbar-dark.elvado-navbar {
+        padding-left: 2.5%;
+        padding-right: 2.5%;
+    }
+
+    .elvado-navbar .elvado-brand {
+        margin-right: 15px;
+    }
+
+    .elvado-navbar .brand-name {
+        font-size: 26px;
+    }
+
+    .elvado-navbar .navbar-nav {
+        gap: 12px;
+    }
+
+    .navbar-dark.elvado-navbar .navbar-nav .nav-link {
+        font-size: 16px;
+    }
+
+    .elvado-navbar .elvado-order {
+        margin-left: 18px;
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+
+    .elvado-home .hero-food-stage {
+        min-height: 380px;
+    }
+
+    .elvado-home .elvado-hero {
+        padding: 130px 0 55px;
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE - TABLET
+================================= */
+
+@media (max-width: 991.98px) {
+
+    .navbar-dark.elvado-navbar {
+        padding: 15px 5%;
+    }
+
+    .elvado-navbar .brand-name {
+        font-size: 28px;
+    }
+
+    .elvado-navbar .navbar-nav {
+        gap: 0;
+    }
+
+    .navbar-dark.elvado-navbar .navbar-nav .nav-link {
+        padding: 10px 0;
+        font-size: 18px;
+    }
+
+    .elvado-navbar .elvado-order {
+        margin: 10px 0 5px;
+    }
+
+    .elvado-home .elvado-hero {
+        padding: 45px 0 55px;
+    }
+
+    .elvado-home .elvado-hero-copy {
+        text-align: center;
+    }
+
+    .elvado-home .hero-kicker,
+    .elvado-home .hero-actions,
+    .elvado-home .hero-details {
+        justify-content: center;
+    }
+
+    .elvado-home .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .elvado-home .hero-title {
+        font-size: 52px;
+    }
+
+    .elvado-home .hero-food-stage {
+        max-width: 490px;
+        min-height: 0;
+        margin-top: 15px;
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE - CELULARES
+================================= */
+
+@media (max-width: 576px) {
+
+    .elvado-navbar .elvado-brand {
+        margin-right: 10px;
+        max-width: 78%;
+    }
+
+    .elvado-navbar .brand-name {
+        font-size: clamp(18px, 5vw, 24px);
+        white-space: normal;
+    }
+
+    .elvado-home .elvado-hero {
+        padding: 35px 0 40px;
+    }
+
+    .elvado-home .hero-title {
+        font-size: clamp(33px, 9vw, 46px);
+        letter-spacing: -1px;
+        margin-bottom: 18px;
+    }
+
+    .elvado-home .hero-kicker {
+        font-size: 10px;
+        letter-spacing: 1.3px;
+        margin-bottom: 18px;
+    }
+
+    .elvado-home .hero-description {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+
+    .elvado-home .hero-actions {
+        gap: 10px;
+    }
+
+    .elvado-home .hero-btn-menu,
+    .elvado-home .hero-btn-order {
+        font-size: 11px;
+        padding: 12px 16px;
+        min-height: 45px;
+    }
+
+    .elvado-home .hero-details {
+        font-size: 11px;
+        gap: 15px;
+        margin-top: 24px;
+    }
+
+    .elvado-home .hero-food-stage {
+        padding: 18px 25px 35px;
+    }
+
+    .elvado-home .hero-food {
+        max-width: 330px;
+    }
+
+    .elvado-home .hero-tradition {
+        right: 10px;
+        bottom: 0;
+        padding: 10px 13px;
+    }
+
+    .elvado-home .hero-tradition strong {
+        font-size: 18px;
+    }
+
+    .elvado-home .hero-tradition span {
+        font-size: 8px;
+    }
+
+    .elvado-home .hero-rings {
+        width: 75%;
+        box-shadow:
+            0 0 0 15px rgba(255, 255, 255, .025),
+            0 0 0 30px rgba(255, 255, 255, .015);
+    }
+}
+
+
+/* ==============================
+   ACCESIBILIDAD
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .elvado-home .hero-food {
+        animation: none;
+    }
+
+    .elvado-navbar,
+    .elvado-home .hero-btn-menu,
+    .elvado-home .hero-btn-order {
+        transition: none;
+    }
+
+    .elvado-home .hero-btn-menu:hover,
+    .elvado-home .hero-btn-order:hover {
+        transform: none;
+    }
+}
+
+
+/*** El Vado Home Premium End ***/
 
 /*** Section Title ***/
 .section-title {

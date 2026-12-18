@@ -46,62 +46,142 @@
 
 
         <!-- Navbar & Hero Start -->
-        <div class="container-xxl position-relative p-0">
-            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
-                <a href="" class="navbar-brand p-0">
-                  <!--img src="img/logo.png" alt="Logo"-->
-                    <h1 class="text-primary m-0">El Vado Mexican Restaurant</h1>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                    <span class="fa fa-bars"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <div class="navbar-nav ms-auto py-0 pe-4">
-                        <a href="index.html" class="nav-item nav-link active">Home</a>
-                        <a href="about.html" class="nav-item nav-link">About</a>
-                        <!--a href="menu.html" class="nav-item nav-link">Menu</a-->
-                        
-                        <a href="menuMcHenry.html" class="nav-item nav-link">Menu</a>
-                        <!--
-                        <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Menu</a>
-                            <div class="dropdown-menu m-0">
-                                [COMENTADO ORIGINALMENTE]
-                                <a href="booking.html" class="dropdown-item">Booking</a>
+<div class="container-xxl position-relative p-0 elvado-home">
 
-                                <a href="menuMcHenry.html" class="dropdown-item">McHenry</a>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-dark elvado-navbar">
 
-                                [COMENTADO ANTERIORMENTE - LAKE ZURICH]
-                                <a href="menuLakeZurich.html" class="dropdown-item">Lake Zurich</a>
-                            </div>
-                        </div>
-                        -->
-                        
-                        <a href="catering.html" class="nav-item nav-link">Catering</a>
-                        <a href="foodtruck.html" class="nav-item nav-link">Food Truck</a>
-                        <a href="contact.html" class="nav-item nav-link">Contact</a>
-                    </div>
-                    <a href="order.html" class="btn btn-primary py-2 px-4">Order</a>
-                </div>
-            </nav>
+        <a href="index.html" class="navbar-brand elvado-brand">
+            <span class="brand-name">El Vado</span>
+            <span class="brand-name">Mexican Restaurant</span>
+        </a>
 
-            <div class="container-xxl py-5 bg-dark hero-header mb-5">
-                <div class="container my-5 py-5">
-                    <div class="row align-items-center g-5">
-                        <div class="col-lg-6 text-center text-lg-start">
-                            <h1 class="display-3 text-white animated slideInLeft">Enjoy Our<br>Delicious Mexican Dishes</h1>
-                            <p class="text-white animated slideInLeft mb-4 pb-2">Discover authentic Mexican cuisine and find your new favorite dish on our menu.</p>
-                            <a href="menuMcHenry.html" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated slideInLeft">McHenry</a>
-                            <!-- <a href="menuLakeZurich.html" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated slideInLeft">Lake Zurich</a> -->
-                        </div>
-                        <div class="col-lg-6 text-center text-lg-end overflow-hidden">
-                            <img class="img-fluid" src="img/hero.png" alt="Molcajete">
-                        </div>
-                    </div>
-                </div>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="fa fa-bars"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+
+            <div class="navbar-nav ms-auto">
+
+                <a href="index.html" class="nav-item nav-link active">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="menuMcHenry.html" class="nav-item nav-link">Menu</a>
+                <a href="catering.html" class="nav-item nav-link">Catering</a>
+                <a href="foodtruck.html" class="nav-item nav-link">Food Truck</a>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+
             </div>
+
+            <a href="order.html" class="btn btn-primary elvado-order">
+                Order
+            </a>
+
         </div>
-        <!-- Navbar & Hero End -->
+
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Hero Start -->
+    <div class="hero-header elvado-hero mb-5">
+
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <!-- Información de portada -->
+                <div class="col-lg-6 elvado-hero-copy">
+
+                    <div class="hero-kicker">
+                        Authentic Mexican Cuisine
+                    </div>
+
+                    <h1 class="hero-title">
+                        Authentic Flavors.
+                        <br>
+                        <span>Mexican Soul.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Experience the rich flavors, traditions and authentic
+                        taste of Mexico, right here in McHenry.
+                    </p>
+
+                    <!-- Botones principales -->
+                    <div class="hero-actions">
+
+                        <a href="menuMcHenry.html"
+                            class="btn btn-primary hero-btn-menu">
+                            Explore Menu
+                            <i class="fa fa-arrow-right ms-2"></i>
+                        </a>
+
+                        <a href="order.html"
+                            class="btn hero-btn-order">
+                            Order Online
+                        </a>
+
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="hero-details">
+
+                        <span>
+                            <i class="fas fa-history"></i>
+                            Since 1984
+                        </span>
+
+                        <span>
+                            <i class="fas fa-map-marker-alt"></i>
+                            McHenry, Illinois
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Imagen del molcajete -->
+                <div class="col-lg-6">
+
+                    <div class="hero-food-stage">
+
+                        <!-- Círculos decorativos -->
+                        <div class="hero-rings" aria-hidden="true"></div>
+
+                        <!-- Fotografía original -->
+                        <img class="img-fluid hero-food"
+                            src="img/hero.png"
+                            alt="Traditional Mexican Molcajete"
+                            fetchpriority="high">
+
+                        <!-- Distintivo de trayectoria -->
+                        <div class="hero-tradition">
+
+                            <strong>40+ Years</strong>
+                            <span>Sazón &amp; Tradición</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Hero End -->
+
+</div>
+<!-- Navbar & Hero End -->
 
         <!-- About Start -->
         <div class="container-xxl py-5">
